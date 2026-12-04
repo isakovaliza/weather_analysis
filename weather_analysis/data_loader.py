@@ -8,19 +8,7 @@ from datetime import datetime, timedelta
 from urllib.parse import quote
 
 from .weather_day import WeatherDay
-from .constants import (
-    TEMP_COL,
-    HUMIDITY_COL,
-    PRECIPITATION_COL,
-    DATE_COL,
-    DEFAULT_TEMP,
-    DEFAULT_HUMIDITY,
-    DEFAULT_PRECIPITATION,
-    WEATHER_API_URL,
-    ARCHIVE_API_URL,
-    API_VARIABLES,
-    API_TIMEZONE,
-)
+from .constants import *
 
 
 def load_data(file_path):

@@ -6,7 +6,7 @@ setup(
     name='weather_analysis',
     version='0.0.1',
     packages=find_packages("."),
-    scripts=['bin/analysis.py'],
+    scripts=['bin/analysis_weather.py'],
     url='https://github.com/isakovaliza/weather_analysis',
     license='Apache-2.0',
     author='Isakova Elizaveta',

@@ -20,24 +20,24 @@
 
 Чтобы запустить программу и посмотреть доступные команды, используйте:
 
-    analysis_weather.py --help
+    weather_analysis.py --help
 
 Основные команды программы:
 
 - Загрузить данные из CSV-файла и сохранить их:
-  `analysis_weather.py load --file weather.csv`
+  `weather_analysis.py load --file weather.csv`
 
 - Подсчитать базовую статистику (средняя температура, влажность, осадки):
-  `analysis_weather.py stats --file weather.csv`
+  `weather_analysis.py stats --file weather.csv`
 
 - Найти экстремальные значения (максимумы и минимумы):
-  `analysis_weather.py extremes --file weather.csv`
+  `weather_analysis.py extremes --file weather.csv`
 
 - Выявить тренды изменения погоды:
-  `analysis_weather.py trends --file weather.csv`
+  `weather_analysis.py trends --file weather.csv`
 
 - Сформировать итоговый отчёт:
-  `analysis_weather.py report --file weather.csv`
+  `weather_analysis.py report --file weather.csv`
 
 ## Author
 

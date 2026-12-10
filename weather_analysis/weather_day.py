@@ -12,6 +12,12 @@ class BaseWeather:
     MIN_PRECIPITATION = 0.0
 
     def __init__(self, temperature, humidity, precipitation):
+        """
+        Конструктор класса BaseWeather.
+        :param temperature: Температура в градусах Цельсия
+        :param humidity: Влажность в процентах
+        :param precipitation: Количество осадков в мм
+        """
         self.temperature = temperature
         self.humidity = humidity
         self.precipitation = precipitation
@@ -57,14 +63,16 @@ class WeatherDay(BaseWeather):
     """
     Класс, описывающий погодные данные за один день.
     Наследуется от BaseWeather и добавляет поле даты.
-
-    :param date: Дата измерения (строка)
-    :param temperature: Температура в градусах Цельсия
-    :param humidity: Влажность в процентах
-    :param precipitation: Количество осадков в мм
     """
 
     def __init__(self, date, temperature, humidity, precipitation):
+        """
+        Конструктор класса WeatherDay.
+        :param date: Дата измерения (строка)
+        :param temperature: Температура в градусах Цельсия
+        :param humidity: Влажность в процентах
+        :param precipitation: Количество осадков в мм
+        """
         super().__init__(temperature, humidity, precipitation)
         self.date = date
 

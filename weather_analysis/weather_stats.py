@@ -6,11 +6,13 @@ class WeatherStats(BaseWeather):
     """
     Класс для расчета статистики по погодным данным.
     Наследуется от BaseWeather и работает со списком объектов WeatherDay.
-
-    :param weather_data: Список объектов WeatherDay
     """
 
     def __init__(self, weather_data):
+        """
+        Конструктор класса WeatherStats.
+        :param weather_data: Список объектов WeatherDay
+        """
         super().__init__(temperature=0.0, humidity=0.0, precipitation=0.0)
         self.weather_data = weather_data
 

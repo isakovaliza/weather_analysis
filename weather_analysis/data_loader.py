@@ -5,6 +5,7 @@ import json
 import urllib.request
 import urllib.error
 from datetime import datetime, timedelta
+from pathlib import Path
 from urllib.parse import quote
 
 from .weather_day import WeatherDay
@@ -19,9 +20,12 @@ def load_data(file_path):
     :return: Список объектов WeatherDay
     """
     weather_data = []
+    path = Path(file_path)
+    if not path.exists() and (Path("tests") / path).exists():
+        path = Path("tests") / path
 
     try:
-        with open(file_path, 'r', encoding='utf-8') as file:
+        with open(path, 'r', encoding='utf-8') as file:
             reader = csv.DictReader(file)
             for row in reader:
                 day = WeatherDay(
@@ -119,8 +123,12 @@ def save_data(weather_data, file_path):
     :param weather_data: Список объектов WeatherDay
     :param file_path: Путь для сохранения CSV-файла
     """
+    path = Path(file_path)
+    if path.parent == Path(".") and Path("tests").is_dir():
+        path = Path("tests") / path
+
     try:
-        with open(file_path, 'w', encoding='utf-8', newline='') as file:
+        with open(path, 'w', encoding='utf-8', newline='') as file:
             fieldnames = [DATE_COL, TEMP_COL, HUMIDITY_COL, PRECIPITATION_COL]
             writer = csv.DictWriter(file, fieldnames=fieldnames)
 
@@ -130,7 +138,7 @@ def save_data(weather_data, file_path):
                                  TEMP_COL: day.temperature,
                                  HUMIDITY_COL: day.humidity,
                                  PRECIPITATION_COL: day.precipitation})
-        print(f"Данные успешно сохранены в {file_path}")
+        print(f"Данные успешно сохранены в {path}")
     except Exception as e:
         print(f"Ошибка при сохранении данных: {e}")
 

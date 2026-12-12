@@ -4,9 +4,9 @@ from setuptools import setup, find_packages
 
 setup(
     name='weather_analysis',
-    version='0.0.2',
+    version='0.0.3',
     packages=find_packages("."),
-    scripts=['bin/weather_analysis.py'],
+    scripts=['bin/weather_analyze.py'],
     url='https://github.com/isakovaliza/weather_analysis',
     license='Apache-2.0',
     author='Isakova Elizaveta',
